@@ -1,23 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import React, {useState} from "react";
+import UserProfile from "./UserProfile";
+import UserList from "./UserList";
+
 
 function App() {
+  const [users, setUsers] = useState([
+    { id: 1, name: 'KONE', age: 25 },
+    { id: 2, name: 'Hassane', age: 30 },
+  ]);
+  const [selectedUserId, setSelectedUserId] = useState(null);
+
+  const handleSelectUser = (id) => {
+    // BUG : id est passé comme chaîne au lieu de nombre
+    setSelectedUserId(id);
+  };
+
+  const selectedUser = users.find(user => user.id === selectedUserId);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>User Dashboard</h1>
+      <UserList users={users} onSelectUser={handleSelectUser} />
+      {selectedUser && <UserProfile user={selectedUser} />}
+
     </div>
   );
 }
